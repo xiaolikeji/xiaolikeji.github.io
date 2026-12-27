@@ -1,246 +1,1295 @@
 <!DOCTYPE html>
-<html lang="zh_cn">
+<html lang="zh-CN" class="no-js">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小李科技</title>
-    <style type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#05040b">
+    <meta name="description" content="小李科技微信售后客服：一键复制客服微信号 LivLis，或扫描微信二维码添加好友。">
+    <title>小李科技 · 微信售后客服</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ff2e7a'/%3E%3Cstop%20offset='1'%20stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/%3E%3Cpath%20d='M35%2011%2017%2036h12l-2%2017%2019-26H34l1-16Z'%20fill='%23fff'/%3E%3C/svg%3E">
+    <script>
+        document.documentElement.classList.remove('no-js');
+    </script>
+    <style>
+        :root {
+            --ink-soft: rgba(255, 255, 255, 0.8);
+            --ink-muted: rgba(255, 255, 255, 0.64);
+            --rose-soft: #ffb3cf;
+            --mint: #5eead4;
+            --mint-ink: #042f2e;
+            --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --pad-x: clamp(16px, 4.8vw, 40px);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: #05040b;
+            color-scheme: dark;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         body {
-            padding: 0;
             margin: 0;
-            background-color: #000;
-        }
-
-        a:link,
-        a:hover,
-        a:active,
-        a:visited {
-            text-decoration: none;
-            color: #000;
-        }
-
-        .container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            background-image: url(bg.jpg);
-            background-position: center;
+            flex-direction: column;
+            background-color: #05040b;
+            background-image:
+                radial-gradient(58% 52% at 6% -8%, rgba(225, 29, 95, 0.3) 0%, rgba(225, 29, 95, 0) 70%),
+                radial-gradient(46% 46% at 102% 2%, rgba(124, 92, 255, 0.2) 0%, rgba(124, 92, 255, 0) 70%),
+                radial-gradient(60% 55% at 96% 106%, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0) 70%);
             background-repeat: no-repeat;
-            background-size: cover;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
-        .box {
-            width: 400px;
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: stretch;
-            /* margin-bottom: 200px; */
+        ::selection {
+            background-color: rgba(255, 46, 122, 0.55);
         }
 
-        .title {
-            height: 40px;
-            line-height: 40px;
-            font-size: 32px;
-            font-weight: bolder;
-            text-align: center;
-            color: #fff;
+        button {
+            font: inherit;
+            color: inherit;
         }
 
-        .title-mini {
-            padding: 4px 0 10px;
-            height: 24px;
-            line-height: 24px;
-            font-size: 16px;
-            text-align: center;
-            color: #fff;
+        [hidden] {
+            display: none !important;
         }
 
-        .line-item {
-            margin: 10px 0;
-            height: 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: stretch;
-            border: solid 1px rgba(255, 255, 255, 0.4);
-            border-radius: 20px;
+        .sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
             overflow: hidden;
         }
 
-        .link-back {
-            height: 40px;
-        }
+        /* ---------- Hero ---------- */
 
-        .link-bk {
-            width: 0%;
-            height: 40px;
-            border-radius: 20px;
-            background-color: rgba(255, 255, 255, 0.5);
-            transition: width 0.3s, background-color 0.3s;
-        }
-
-        .line-item:hover .link-bk {
-            width: 100%;
-        }
-
-        .link-top {
-            height: 40px;
-            margin-top: -40px;
-            padding: 0 20px;
+        .stage {
+            flex: 1;
             display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
             align-items: center;
+            justify-content: center;
+            padding: clamp(22px, 5vh, 48px) var(--pad-x);
         }
 
-        .link-label {
-            padding-left: 13px;
-            height: 40px;
-            line-height: 40px;
-            font-size: 16px;
-            flex-grow: 1;
-            color: #fff;
-            transition: color 0.3s;
-            text-align: center;
-        }
-
-        .line-item:hover .link-label {
-            color: #000;
-        }
-
-        .link-right {
-            width: 12px;
-            height: 12px;
-            border-top: solid 1px #000;
-            border-right: solid 1px #000;
-            transform: rotate(45deg);
-            border-color: #fff;
-            transition: border-color 0.3s;
-        }
-
-        .line-item:hover .link-right {
-            border-color: #000;
-        }
-
-        .wechat-box {
-            height: 40px;
-            margin: 10px 0;
-            padding: 0 20px;
-            border: solid 1px rgba(255, 255, 255, 0.4);
+        .hero {
+            width: 100%;
+            max-width: 440px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
             align-items: center;
-            border-radius: 20px;
-        }
-
-        .wechat-txt {
-            align-self: stretch;
-            flex-shrink: 0;
-            height: 40px;
-            line-height: 40px;
-            font-size: 16px;
-            user-select: none;
-            cursor: pointer;
             text-align: center;
-            color: #fff;
         }
 
-        .wechat-qrcode {
-            width: 240px;
-            margin-top: 20px;
-            opacity: 0;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            border: solid 1px #f0f0f0;
-            border-radius: 10px;
-            user-select: none;
-            pointer-events: all;
-            transition: margin-top 0.3s, opacity 0.3s;
-            z-index: 9;
-            filter: invert(100%);
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+            padding: 8px 15px 8px 14px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            line-height: 1.3;
+            color: #ffd6e4;
+            background: linear-gradient(120deg, rgba(64, 28, 58, 0.8) 0%, rgba(40, 28, 74, 0.78) 100%);
+            border: 1px solid rgba(255, 143, 179, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px -14px rgba(255, 46, 122, 0.6);
+            animation: rise 0.75s var(--ease-out) 0.05s backwards;
         }
 
-        .wechat-box:hover .wechat-qrcode,
-        .wechat-box:active .wechat-qrcode {
-            margin-top: 2px;
-            opacity: 1;
+        .eyebrow-dot {
+            flex: none;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--mint);
+            animation: pulse-dot 2.4s ease-out infinite;
+        }
+
+        .hero-title {
+            margin: 22px 0 0;
+            padding-left: 0.08em;
+            font-size: clamp(46px, 12vw, 62px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            filter: drop-shadow(0 10px 34px rgba(255, 46, 122, 0.32));
+            animation: rise 0.85s var(--ease-out) 0.12s backwards;
+        }
+
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            .hero-title {
+                background-image: linear-gradient(100deg, #ffffff 0%, #ffe6f0 38%, #ffb3cf 72%, #ff6aa1 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+            }
+        }
+
+        .hero-lede {
+            margin: 16px 0 0;
+            max-width: 26em;
+            font-size: clamp(15px, 4vw, 16.5px);
+            line-height: 1.75;
+            letter-spacing: 0.03em;
+            color: var(--ink-soft);
+            text-wrap: balance;
+            animation: rise 0.8s var(--ease-out) 0.22s backwards;
+        }
+
+        /* ---------- Contact card ---------- */
+
+        .contact-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            margin-top: clamp(26px, 4.5vh, 40px);
+            overflow: hidden;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background:
+                radial-gradient(85% 60% at 0% 0%, rgba(255, 46, 122, 0.22) 0%, rgba(255, 46, 122, 0) 62%),
+                radial-gradient(85% 60% at 100% 100%, rgba(45, 212, 191, 0.17) 0%, rgba(45, 212, 191, 0) 62%),
+                linear-gradient(160deg, rgba(36, 30, 62, 0.96) 0%, rgba(14, 12, 29, 0.96) 100%);
+            box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.85), 0 2px 4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: border-color 0.4s ease, box-shadow 0.5s ease;
+            animation: rise 0.9s var(--ease-out) 0.3s backwards;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
-        @keyframes blink {
-            0% {
-                color: rgba(255, 255, 255, 0);
+        .id-pane,
+        .qr-pane {
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            text-align: left;
+        }
+
+        .qr-pane {
+            position: relative;
+        }
+
+        .qr-pane::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 22px;
+            right: 22px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.16) 22%, rgba(255, 255, 255, 0.16) 78%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        .card-label {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .label-icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            color: #ffd0e0;
+            background: linear-gradient(140deg, rgba(255, 46, 122, 0.26) 0%, rgba(124, 92, 255, 0.2) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .label-icon svg {
+            display: block;
+            width: 18px;
+            height: 18px;
+        }
+
+        .label-icon--qr {
+            color: #a7f3ea;
+            background: linear-gradient(140deg, rgba(45, 212, 191, 0.26) 0%, rgba(124, 92, 255, 0.2) 100%);
+        }
+
+        /* ---------- WeChat ID ---------- */
+
+        .id-field {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 19px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(180deg, rgba(6, 5, 16, 0.7) 0%, rgba(6, 5, 16, 0.46) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 14px 28px -18px rgba(0, 0, 0, 0.7);
+        }
+
+        .id-value {
+            font-family: var(--font-mono);
+            font-size: clamp(38px, 10.5vw, 48px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 0.08em;
+            padding-left: 0.08em;
+            white-space: nowrap;
+            color: #ffffff;
+            text-shadow: 0 0 28px rgba(255, 143, 179, 0.45), 0 2px 10px rgba(0, 0, 0, 0.35);
+            -webkit-user-select: all;
+            user-select: all;
+        }
+
+        .id-hint {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin: 14px 2px 0;
+            font-size: 13px;
+            line-height: 1.65;
+            letter-spacing: 0.02em;
+            color: var(--ink-muted);
+        }
+
+        .hint-icon {
+            flex: none;
+            display: inline-flex;
+            margin-top: 2px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hint-icon svg {
+            display: block;
+            width: 15px;
+            height: 15px;
+        }
+
+        .nojs-note {
+            display: none;
+            margin: 14px 0 0;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+
+        .nojs-note strong {
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+            -webkit-user-select: all;
+            user-select: all;
+        }
+
+        /* ---------- Copy button ---------- */
+
+        .copy-btn {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 56px;
+            margin-top: 24px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 17px;
+            cursor: pointer;
+            font-size: 16.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            background: linear-gradient(135deg, #e0205f 0%, #b3165a 100%);
+            box-shadow: 0 16px 36px -14px rgba(224, 32, 95, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.25s var(--ease-out), box-shadow 0.3s ease, color 0.25s ease;
+        }
+
+        .copy-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-btn::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            bottom: -20%;
+            left: -75%;
+            z-index: 0;
+            width: 45%;
+            background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-22deg);
+            pointer-events: none;
+            transition: left 0.9s var(--ease-out);
+        }
+
+        .copy-btn > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .copy-btn[data-state="success"] {
+            color: var(--mint-ink);
+            box-shadow: 0 16px 36px -14px rgba(45, 212, 191, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+
+        .copy-btn[data-state="error"] {
+            color: #2b1600;
+            box-shadow: 0 16px 36px -14px rgba(245, 158, 11, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+
+        .copy-btn:not([data-state="idle"])::before {
+            opacity: 1;
+        }
+
+        .copy-btn[data-state="error"]::before {
+            background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+        }
+
+        .copy-btn:not([data-state="idle"])::after {
+            opacity: 0;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.985);
+        }
+
+        .copy-btn:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.9);
+            outline-offset: 3px;
+        }
+
+        .copy-icon {
+            flex: none;
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+        }
+
+        .copy-icon svg {
+            position: absolute;
+            display: block;
+            width: 22px;
+            height: 22px;
+            transition: opacity 0.22s ease, transform 0.4s var(--ease-out);
+        }
+
+        .copy-icon .icon-check,
+        .copy-icon .icon-warn {
+            opacity: 0;
+            transform: scale(0.4) rotate(-18deg);
+        }
+
+        .copy-btn[data-state="success"] .icon-copy,
+        .copy-btn[data-state="error"] .icon-copy {
+            opacity: 0;
+            transform: scale(0.4) rotate(18deg);
+        }
+
+        .copy-btn[data-state="success"] .icon-check,
+        .copy-btn[data-state="error"] .icon-warn {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ---------- QR code ---------- */
+
+        .qr-frame {
+            display: none;
+            width: 100%;
+            max-width: 300px;
+            margin: 16px auto 0;
+            padding: 12px;
+            border-radius: 24px;
+            border: 2px solid transparent;
+            background:
+                linear-gradient(#ffffff, #ffffff) padding-box,
+                linear-gradient(140deg, #ff3d86 0%, #8b5cf6 52%, #2dd4bf 100%) border-box;
+            box-shadow: 0 24px 52px -22px rgba(255, 46, 122, 0.6), 0 10px 26px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .qr-stage.is-revealed .qr-frame {
+            display: block;
+            animation: qr-in 0.5s var(--ease-out) both;
+        }
+
+        .qr-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 700 / 724;
+            border-radius: 14px;
+            background-color: #ffffff;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .qr-reveal {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            margin-top: 16px;
+            padding: 13px 14px;
+            border-radius: 18px;
+            border: 1.5px dashed rgba(255, 255, 255, 0.24);
+            background: linear-gradient(120deg, rgba(255, 46, 122, 0.14) 0%, rgba(124, 92, 255, 0.1) 48%, rgba(45, 212, 191, 0.12) 100%);
+            color: #ffffff;
+            text-align: left;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+        }
+
+        .qr-reveal:active {
+            transform: scale(0.985);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .qr-reveal:focus-visible {
+            outline: 3px solid rgba(255, 255, 255, 0.9);
+            outline-offset: 3px;
+        }
+
+        .qr-reveal-icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff3d86 0%, #a855f7 58%, #2dd4bf 135%);
+            box-shadow: 0 14px 28px -12px rgba(255, 46, 122, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            animation: float-y 3.4s ease-in-out infinite;
+        }
+
+        .qr-reveal-icon svg {
+            display: block;
+            width: 24px;
+            height: 24px;
+        }
+
+        .qr-reveal-text {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .qr-reveal-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.06em;
+        }
+
+        .qr-reveal-sub {
+            margin-top: 2px;
+            font-size: 12.5px;
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .qr-reveal-chevron {
+            flex: none;
+            display: block;
+            width: 18px;
+            height: 18px;
+            color: rgba(255, 255, 255, 0.55);
+            transition: transform 0.3s var(--ease-out), color 0.25s ease;
+        }
+
+        .qr-foot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-caption {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .qr-caption svg {
+            display: block;
+            width: 17px;
+            height: 17px;
+            color: var(--mint);
+        }
+
+        .qr-hide {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background-color: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .qr-hide svg {
+            display: block;
+            width: 15px;
+            height: 15px;
+            color: var(--rose-soft);
+        }
+
+        .qr-hide:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .qr-stage.is-revealed .qr-foot {
+            margin-top: 14px;
+        }
+
+        .qr-stage.is-revealed .qr-hide {
+            display: inline-flex;
+        }
+
+        /* Small phones: give the expanded QR more room to scan. */
+        @media (max-width: 360px) and (hover: none), (max-width: 360px) and (pointer: coarse) {
+            .qr-pane {
+                padding-left: 16px;
+                padding-right: 16px;
             }
 
-            50% {
-                color: rgba(255, 255, 255, 1);
+            .qr-frame {
+                padding: 10px;
+                border-radius: 20px;
             }
 
-            100% {
-                color: rgba(255, 255, 255, 0);
+            .qr-img {
+                border-radius: 12px;
             }
         }
 
-        .notice {
-            padding-top: 10px;
+        /* ---------- Footer & toast ---------- */
+
+        .site-footer {
+            padding: 0 20px max(20px, env(safe-area-inset-bottom));
             text-align: center;
-            animation-name: blink;
-            animation-duration: 2s;
-            animation-iteration-count: infinite;
-            animation-timing-function: cubic-bezier(0.1, -0.6, 0.2, 0);
+            font-size: 12.5px;
+            line-height: 1.6;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.56);
+            animation: rise 0.8s var(--ease-out) 0.5s backwards;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: max-content;
+            max-width: calc(100vw - 32px);
+            padding: 13px 20px 13px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(94, 234, 212, 0.38);
+            background-color: rgba(9, 14, 22, 0.92);
+            box-shadow: 0 22px 52px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 0 32px -10px rgba(45, 212, 191, 0.35);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            color: #f2fffb;
+            font-size: 14.5px;
+            font-weight: 600;
+            line-height: 1.45;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 16px) scale(0.96);
+            transition: opacity 0.28s ease, transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0) scale(1);
+            transition: opacity 0.28s ease, transform 0.4s var(--ease-out), visibility 0s linear 0s;
+        }
+
+        .toast svg {
+            flex: none;
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .toast .icon-ok {
+            color: var(--mint);
+        }
+
+        .toast .icon-err {
+            display: none;
+            color: #fbbf24;
+        }
+
+        .toast[data-type="error"] {
+            border-color: rgba(251, 191, 36, 0.42);
+            color: #fff8e7;
+            box-shadow: 0 22px 52px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 0 32px -10px rgba(245, 158, 11, 0.35);
+        }
+
+        .toast[data-type="error"] .icon-ok {
+            display: none;
+        }
+
+        .toast[data-type="error"] .icon-err {
+            display: block;
+        }
+
+        /* ---------- No-JS fallback ---------- */
+
+        .no-js .copy-btn,
+        .no-js .qr-reveal,
+        .no-js .qr-hide {
+            display: none;
+        }
+
+        .no-js .nojs-note {
+            display: block;
+        }
+
+        .no-js .qr-frame {
+            display: block;
+            animation: none;
+            max-width: 280px;
+            margin-top: 16px;
+        }
+
+        .no-js .qr-foot {
+            margin-top: 14px;
+        }
+
+        .no-js .qr-caption {
+            display: inline-flex;
+        }
+
+        /* ---------- Mouse devices: hover feedback + QR shown by default ---------- */
+
+        @media (hover: hover) and (pointer: fine) {
+            .toast {
+                bottom: 50px;
+            }
+
+            .contact-card:hover {
+                border-color: rgba(255, 255, 255, 0.16);
+                box-shadow: 0 38px 72px -30px rgba(0, 0, 0, 0.9), 0 22px 56px -28px rgba(255, 46, 122, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            }
+
+            .qr-pane::before,
+            .qr-reveal {
+                display: none;
+            }
+
+            .qr-frame {
+                display: block;
+                max-width: 234px;
+                margin: 22px auto 0;
+                animation: qr-in 0.8s var(--ease-out) 0.3s both;
+            }
+
+            .qr-foot {
+                margin-top: 16px;
+                min-height: 32px;
+            }
+
+            .qr-caption {
+                display: inline-flex;
+                font-size: 14px;
+                letter-spacing: 0.08em;
+                color: rgba(255, 255, 255, 0.74);
+            }
+
+            .copy-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 22px 44px -14px rgba(224, 32, 95, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            }
+
+            .copy-btn:hover::after {
+                left: 140%;
+            }
+
+            .copy-btn[data-state="success"]:hover {
+                box-shadow: 0 22px 44px -14px rgba(45, 212, 191, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            }
+
+            .copy-btn[data-state="error"]:hover {
+                box-shadow: 0 22px 44px -14px rgba(245, 158, 11, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            }
+
+            .copy-btn:active {
+                transform: translateY(0) scale(0.985);
+            }
+        }
+
+        /* ---------- Wide desktop: two columns inside the single card ---------- */
+
+        @media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+            .stage {
+                padding-top: 30px;
+                padding-bottom: 24px;
+            }
+
+            .hero {
+                max-width: 900px;
+            }
+
+            .eyebrow {
+                padding: 9px 17px 9px 16px;
+                font-size: 14.5px;
+            }
+
+            .hero-title {
+                margin-top: 24px;
+                font-size: clamp(64px, 6.2vw, 88px);
+                letter-spacing: 0.1em;
+                padding-left: 0.1em;
+            }
+
+            .hero-lede {
+                margin-top: 18px;
+                font-size: 17px;
+            }
+
+            .contact-card {
+                max-width: 900px;
+                margin-top: 42px;
+                display: grid;
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+                border-radius: 30px;
+            }
+
+            .contact-card::before {
+                left: 36px;
+                right: 36px;
+            }
+
+            .id-pane,
+            .qr-pane {
+                padding: 32px 36px 30px;
+            }
+
+            .qr-pane {
+                align-items: center;
+                text-align: center;
+            }
+
+            .card-label {
+                font-size: 14.5px;
+            }
+
+            .label-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 11px;
+            }
+
+            .label-icon svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .id-field {
+                margin-top: 24px;
+                padding: 24px 20px;
+                border-radius: 20px;
+            }
+
+            .id-value {
+                font-size: clamp(40px, 3.4vw, 50px);
+            }
+
+            .id-hint {
+                margin-top: 16px;
+                margin-bottom: 28px;
+                font-size: 14px;
+            }
+
+            .copy-btn {
+                margin-top: auto;
+                min-height: 58px;
+                border-radius: 18px;
+                font-size: 17px;
+            }
+        }
+
+        /* ---------- Wide desktop, shorter viewport: tighten vertical rhythm ---------- */
+
+        @media (min-width: 960px) and (hover: hover) and (pointer: fine) and (max-height: 870px) {
+            .stage {
+                padding-top: 20px;
+                padding-bottom: 16px;
+            }
+
+            .eyebrow {
+                padding: 7px 14px 7px 13px;
+                font-size: 13.5px;
+            }
+
+            .hero-title {
+                margin-top: 14px;
+                font-size: clamp(48px, 5vw, 68px);
+            }
+
+            .hero-lede {
+                margin-top: 12px;
+                font-size: 16px;
+            }
+
+            .contact-card {
+                margin-top: 26px;
+            }
+
+            .id-pane,
+            .qr-pane {
+                padding: 26px 32px 24px;
+            }
+
+            .id-field {
+                margin-top: 16px;
+                padding: 18px 20px;
+            }
+
+            .id-value {
+                font-size: clamp(38px, 3.2vw, 46px);
+            }
+
+            .id-hint {
+                margin-top: 12px;
+                margin-bottom: 18px;
+            }
+
+            .copy-btn {
+                min-height: 52px;
+                border-radius: 16px;
+                font-size: 16.5px;
+            }
+
+            .qr-frame {
+                max-width: 200px;
+                margin-top: 16px;
+                padding: 10px;
+                border-radius: 22px;
+            }
+
+            .qr-img {
+                border-radius: 13px;
+            }
+
+            .qr-foot {
+                margin-top: 12px;
+            }
+        }
+
+        /* ---------- Fallbacks ---------- */
+
+        @media (forced-colors: active) {
+            .hero-title {
+                background-image: none;
+                -webkit-text-fill-color: currentColor;
+                color: CanvasText;
+                filter: none;
+            }
+
+            .contact-card,
+            .eyebrow,
+            .id-field,
+            .qr-frame,
+            .qr-reveal {
+                background: Canvas;
+                border-color: CanvasText;
+                box-shadow: none;
+            }
+
+            .qr-pane::before {
+                background: CanvasText;
+            }
+
+            .label-icon {
+                border-color: CanvasText;
+            }
+
+            .id-value {
+                text-shadow: none;
+            }
+
+            .copy-btn {
+                forced-color-adjust: none;
+                background: ButtonFace;
+                border: 1px solid ButtonText;
+                color: ButtonText;
+                box-shadow: none;
+            }
+
+            .copy-btn::after {
+                display: none;
+            }
+
+            .copy-btn[data-state="success"],
+            .copy-btn[data-state="error"] {
+                background: Highlight;
+                color: HighlightText;
+            }
+        }
+
+        /* ---------- Motion ---------- */
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes qr-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse-dot {
+            0% {
+                box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.55);
+            }
+
+            70%,
+            100% {
+                box-shadow: 0 0 0 7px rgba(94, 234, 212, 0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                transition-delay: 0s !important;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="box">
-            <div class="title">小李科技</div>
-            <div class="title-mini">目前暂停业务</div>
-            <!--
-            <div class="title-mini">PUBG全业务</div>
-            <a href="https://sss.shuziu.com/links/50B26E20" class="line-item">
-                <div class="link-back">
-                    <div class="link-bk"></div>
+    <!-- Icons -->
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20a8 8 0 1 0-6.6-3.5L4 20.5l4.2-1.1A8 8 0 0 0 12 20Z" />
+            <path d="M8.8 10.4h.01M12 10.4h.01M15.2 10.4h.01" stroke-width="2.4" />
+        </symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.6" />
+            <rect x="14" y="3" width="7" height="7" rx="1.6" />
+            <rect x="3" y="14" width="7" height="7" rx="1.6" />
+            <path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5v.01M20.5 20.5v.01M20.5 17.2v.01M17.2 20.5h.01" stroke-width="2" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5" />
+            <path d="M12 8h.01" stroke-width="2.4" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="11" height="11" rx="2.6" />
+            <path d="M5 15V6.6A2.6 2.6 0 0 1 7.6 4H15" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 12.8 9.6 17.6 19.2 7.4" />
+        </symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.2 12.4 2.6 2.6 5-5.4" />
+        </symbol>
+        <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+            <path d="M4.5 12h15" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 6 6 6-6 6" />
+        </symbol>
+    </svg>
+
+    <main class="stage">
+        <section class="hero" aria-labelledby="hero-title">
+            <p class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>微信售后客服
+            </p>
+            <h1 class="hero-title" id="hero-title">小李科技</h1>
+            <p class="hero-lede">复制微信号或扫描二维码，添加客服好友。</p>
+
+            <article class="contact-card" aria-label="客服联系方式">
+                <div class="id-pane">
+                    <h2 class="card-label">
+                        <span class="label-icon" aria-hidden="true"><svg><use href="#i-chat" /></svg></span>
+                        <span>客服微信号</span>
+                    </h2>
+
+                    <div class="id-field">
+                        <span class="id-value" id="wechat-id">LivLis</span>
+                    </div>
+
+                    <p class="id-hint">
+                        <span class="hint-icon" aria-hidden="true"><svg><use href="#i-info" /></svg></span>
+                        <span>复制后打开微信，搜索该微信号即可添加好友。</span>
+                    </p>
+
+                    <p class="nojs-note">当前浏览器未启用脚本，请手动复制微信号：<strong>LivLis</strong></p>
+
+                    <button class="copy-btn" id="copy-btn" type="button" data-state="idle">
+                        <span class="copy-icon" aria-hidden="true">
+                            <svg class="icon-copy"><use href="#i-copy" /></svg>
+                            <svg class="icon-check"><use href="#i-check" /></svg>
+                            <svg class="icon-warn"><use href="#i-info" /></svg>
+                        </span>
+                        <span id="copy-text">一键复制微信号</span>
+                    </button>
                 </div>
-                <div class="link-top">
-                    <div class="link-label">高端内部稳定程序</div>
-                    <div class="link-right"></div>
+
+                <div class="qr-pane">
+                    <h2 class="card-label">
+                        <span class="label-icon label-icon--qr" aria-hidden="true"><svg><use href="#i-qr" /></svg></span>
+                        <span>微信二维码</span>
+                    </h2>
+
+                    <div class="qr-stage" id="qr-stage">
+                        <div class="qr-frame" id="qr-frame">
+                            <img class="qr-img" src="qrcode.webp" width="700" height="724" alt="小李科技客服微信二维码，微信号 LivLis" decoding="async" fetchpriority="high" draggable="false">
+                        </div>
+
+                        <button class="qr-reveal" id="qr-reveal" type="button" aria-controls="qr-frame">
+                            <span class="qr-reveal-icon" aria-hidden="true"><svg><use href="#i-qr" /></svg></span>
+                            <span class="qr-reveal-text">
+                                <span class="qr-reveal-title">点击显示二维码</span>
+                                <span class="qr-reveal-sub">使用微信扫一扫添加</span>
+                            </span>
+                            <svg class="qr-reveal-chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+                        </button>
+
+                        <div class="qr-foot">
+                            <p class="qr-caption">
+                                <svg aria-hidden="true"><use href="#i-scan" /></svg>
+                                打开微信扫一扫
+                            </p>
+                            <button class="qr-hide" id="qr-hide" type="button" aria-controls="qr-frame">
+                                <svg aria-hidden="true"><use href="#i-close" /></svg>
+                                收起二维码
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </a>
-            <a href="https://wwv.shuziu.com/links/2953C28E" class="line-item">
-                <div class="link-back">
-                    <div class="link-bk"></div>
-                </div>
-                <div class="link-top">
-                    <div class="link-label">极品排位数据租号</div>
-                    <div class="link-right"></div>
-                </div>
-            </a>
-            -->
-            <div class="wechat-box">
-                <div class="wechat-txt">客服微信：Top1MVP99</div>
-                <img class="wechat-qrcode" src="qrcode.jpg" />
-            </div>
-            <!--
-            <div class="notice">
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;只干稳定 认准小李 主打服务 在线秒回！！！
-            </div>
-            -->
-        </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">© <span id="year">2026</span> 小李科技</footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" data-type="success">
+        <svg class="icon-ok" aria-hidden="true"><use href="#i-check-circle" /></svg>
+        <svg class="icon-err" aria-hidden="true"><use href="#i-info" /></svg>
+        <span id="toast-text"></span>
     </div>
+
+    <script>
+        (() => {
+            const ID = 'LivLis';
+            const LABELS = { idle: '一键复制微信号', success: '已复制微信号', error: '复制失败' };
+            const $ = (id) => document.getElementById(id);
+            const copyBtn = $('copy-btn');
+            const copyText = $('copy-text');
+            const wechatId = $('wechat-id');
+            const toast = $('toast');
+            const toastText = $('toast-text');
+            const qrStage = $('qr-stage');
+            const qrReveal = $('qr-reveal');
+            const qrHide = $('qr-hide');
+            let copyTimer;
+            let toastTimer;
+
+            const setCopyState = (state) => {
+                copyBtn.dataset.state = state;
+                copyText.textContent = LABELS[state];
+                clearTimeout(copyTimer);
+                if (state !== 'idle') copyTimer = setTimeout(() => setCopyState('idle'), state === 'success' ? 2400 : 3200);
+            };
+
+            const showToast = (message, type) => {
+                toastText.textContent = message;
+                toast.dataset.type = type;
+                toast.classList.remove('is-visible');
+                void toast.offsetWidth;
+                toast.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+            };
+
+            const legacyCopy = (text) => {
+                const field = document.createElement('textarea');
+                field.value = text;
+                field.readOnly = true;
+                field.setAttribute('aria-hidden', 'true');
+                field.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+                document.body.appendChild(field);
+                field.select();
+                field.setSelectionRange(0, text.length);
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (error) {
+                    copied = false;
+                }
+                field.remove();
+                return copied;
+            };
+
+            const writeClipboard = async (text) => {
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } catch (error) {
+                        // Permission denied or unavailable: fall back to execCommand.
+                    }
+                }
+                return legacyCopy(text);
+            };
+
+            copyBtn.addEventListener('click', async () => {
+                if (await writeClipboard(ID)) {
+                    setCopyState('success');
+                    showToast('已复制微信号 ' + ID, 'success');
+                    return;
+                }
+                setCopyState('error');
+                showToast('复制失败，请手动复制微信号', 'error');
+                // Select the ID so a manual copy is one tap away.
+                const range = document.createRange();
+                range.selectNodeContents(wechatId);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+            });
+
+            const setQrVisible = (visible) => {
+                qrStage.classList.toggle('is-revealed', visible);
+                qrReveal.hidden = visible;
+            };
+
+            qrReveal.addEventListener('click', () => {
+                setQrVisible(true);
+                requestAnimationFrame(() => qrHide.focus({ preventScroll: true }));
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                qrHide.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
+
+            qrHide.addEventListener('click', () => {
+                setQrVisible(false);
+                requestAnimationFrame(() => qrReveal.focus({ preventScroll: true }));
+            });
+
+            $('year').textContent = new Date().getFullYear();
+        })();
+    </script>
 </body>
 
 </html>
