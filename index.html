@@ -448,6 +448,7 @@
             max-width: 300px;
             margin: 16px auto 0;
             padding: 12px;
+            overflow: hidden;
             border-radius: 24px;
             border: 2px solid transparent;
             background:
@@ -465,12 +466,8 @@
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 700 / 724;
-            border-radius: 14px;
+            aspect-ratio: 1;
             background-color: #ffffff;
-            -webkit-user-select: none;
-            user-select: none;
-            -webkit-user-drag: none;
         }
 
         .qr-reveal {
@@ -625,10 +622,6 @@
             .qr-frame {
                 padding: 10px;
                 border-radius: 20px;
-            }
-
-            .qr-img {
-                border-radius: 12px;
             }
         }
 
@@ -945,10 +938,6 @@
                 border-radius: 22px;
             }
 
-            .qr-img {
-                border-radius: 13px;
-            }
-
             .qr-foot {
                 margin-top: 12px;
             }
@@ -1154,7 +1143,11 @@
 
                     <div class="qr-stage" id="qr-stage">
                         <div class="qr-frame" id="qr-frame">
-                            <img class="qr-img" src="qrcode.webp" width="700" height="724" alt="小李科技客服微信二维码，微信号 LivLis" decoding="async" fetchpriority="high" draggable="false">
+                            <!-- QR code (37×37 modules, 4-module quiet zone), single path inlined from qrcode.svg -->
+                            <svg class="qr-img" viewBox="0 0 43 43" width="516" height="516" fill="#000000" shape-rendering="crispEdges" role="img" aria-label="小李科技客服微信二维码，微信号 LivLis">
+                                <rect width="48" height="48" fill="#ffffff" />
+                                <path d="M3 3h7v7h-7zM4 4v5h5v-5zM13 3h1v1h2v-1h3v1h4v-1h3v2h1v1h-1v1h-1v-2h-1v2h-1v1h2v1h-1v1h-1v-1h-1v1h-1v-2h-3v-1h2v-1h3v-1h-3v1h-2v1h-1v-2h-4zM31 3h1v4h-1v1h1v2h-1v-1h-1v1h-1v-2h-1v-1h2v-1h1v-1h-1v1h-1v-1h-1v-1h3zM33 3h7v7h-7zM34 4v5h5v-5zM11 4h1v1h-1zM5 5h3v3h-3zM35 5h3v3h-3zM15 6h1v1h-1zM16 7h1v2h-1zM26 7h1v1h1v3h-1v-2h-1zM11 7h1v1h-1zM12 8h1v1h-1zM13 9h1v2h-2v-1h1zM12 9v1h-1v-1zM14 8h1v1h-1zM15 9h1v1h1v1h-1v1h-1zM17 9h1v1h-1zM25 9h1v3h1v1h-1v1h1v1h-2v1h-1v-1h-1v-1h-1v-2h1v-1h1v1h1v-1h-1v-1h1zM18 10h1v-1h1v2h-2zM30 10h1v1h-1zM17 11h1v1h1v1h-1v1h-1v1h1v2h-1v-1h-2v2h1v1h1v1h2v-2h2v-1h1v1h2v1h-1v2h-2v-2h-1v2h1v2h1v1h-2v-1h-1v-1h-3v1h-1v-2h1v-1h-3v-3h1v-1h-1v-1h1v-1h1v1h1v-2h1zM31 11h1v1h1v1h1v1h-2v2h1v-1h2v1h-1v1h1v1h-2v-1h-1v1h-1v-2h-1v-1h1v-1h-1v-2h1zM3 11h1v1h1v-1h1v2h-1v1h-1v1h1v-1h1v-1h1v1h2v1h-2v1h1v2h1v1h3v1h1v1h1v5h-1v1h-1v-2h1v-2h-1v-1h-3v-1h1v-1h-2v2h-1v1h-1v-2h1v-1h-1v-4h-2v1h-1zM7 11h1v1h1v1h-2zM9 11h1v1h-1zM10 12h1v1h-1zM35 11h1v2h-1zM38 11h1v1h-1zM39 12h1v2h-1v1h1v4h-1v-3h-1v-3h1zM38 12v1h-1v-1zM9 13h1v1h-1zM13 12h1v2h-1v1h-2v1h-2v-1h1v-1h2v-1h1zM20 12h1v1h-1zM36 13h1v1h-1zM18 14h1v1h-1zM22 14v1h-2v-1zM28 13h1v4h-2v-1h1zM36 14v1h-1v-1zM22 15h1v1h-1zM36 15h1v1h-1zM11 16h2v1h-1v1h-3v-1h2zM23 16h1v1h-1zM4 17h1v1h-1zM17 17v1h-1v-1zM19 16h2v1h-2zM24 17h1v1h-1zM29 17h1v1h1v3h-1v1h1v1h-2v1h-1v1h-2v1h2v1h-1v2h-1v1h1v1h-2v1h-1v-1h-1v-1h-1v-2h1v-1h1v3h1v-3h-1v-1h1v-1h-1v-1h2v-1h1v-1h-1v-2h1v-1h-1v-1h3zM35 18h1v1h1v6h-1v-3h-1v1h-1v1h1v2h-1v-1h-1v-1h-1v1h-1v-2h1v-2h1v1h1v-2h-1v-1h2zM37 17h1v1h-1zM29 19h-1v1h1zM36 20h-1v1h1zM4 20h1v2h-1v3h1v1h-2v-5h1zM39 20h1v2h-1v1h-1v-2h1zM8 22h1v1h-1zM24 21h1v1h1v1h-2zM6 23v1h-1v-1zM9 23h2v1h-2zM19 23v1h1v1h1v1h-2v-1h-1v-2zM22 22h1v1h-1zM23 23h1v1h-1zM6 24h1v1h1v2h-1v-1h-1zM16 24h1v1h1v1h-3v-1h1zM28 25h1v1h-1zM32 25h1v1h1v1h-1v2h1v2h1v-1h1v-1h1v-1h1v-2h-1v-1h1v-1h2v6h-1v1h-1v-1h-1v7h-1v1h1v1h-3v-1h1v-1h-1v-1h-3v-2h-1v3h-1v-2h-1v3h2v2h-4v-1h1v-1h-1v-3h1v-1h2v-1h1v-2h1v-1h-1v-2h1v-1h1zM5 26h1v2h-1zM9 25h2v1h-2zM14 26h1v1h3v1h1v1h-1v1h1v1h-2v1h-1v4h-1v-4h-3v-1h1v-1h4v-2h-2v1h-2v-2h1zM35 26h1v1h1v1h-1v1h-1zM8 27h4v2h-1v-1h-3zM6 28h2v1h-2zM6 29v1h-1v-1zM8 29h3v1h1v1h-1v1h-5v-1h2zM12 29h1v1h-1zM3 29h1v1h-1zM4 30h1v1h-1zM10 30h-1v1h1zM22 30v1h-1v2h-1v1h-1v-1h-1v-1h1v-1h1v-1zM28 29h1v1h1v1h-1v2h-4v-1h2v-1h1zM33 30h-1v1h1zM4 31v1h-1v-1zM22 31h1v1h-1zM39 31h1v7h-1v-3h-1v-2h1zM11 32h1v1h-1zM23 32h1v1h1v1h-2zM32 32v3h3v-3zM12 33h1v1h-1zM18 33v1h1v1h1v2h1v2h-1v1h-4v-1h-1v-1h2v1h2v-1h-1v-1h-2v-1h2v-1h-1v-2zM21 33h1v1h1v3h-2v-2h-1v-1h1zM3 33h7v7h-7zM4 34v5h5v-5zM13 34h1v3h-2v-1h-1v-1h2zM33 33h1v1h-1zM5 35h3v3h-3zM12 37v1h-1v-1zM14 37h1v1h-1zM24 36h1v2h1v1h-2zM30 37h2v1h-2zM32 38h1v1h1v1h-3v-1h1zM39 38v1h1v1h-3v-1h1v-1zM15 39v1h-4v-1zM22 38h1v1h-1zM23 39h1v1h-1z" />
+                            </svg>
                         </div>
 
                         <button class="qr-reveal" id="qr-reveal" type="button" aria-controls="qr-frame">
